@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Azriel Putra Pradiva |  Informatics Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <!-- Custom overriding styles for more modern touches and animations -->
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0f1a 0%, #0f1622 100%);
+        }
+        /* custom-yellow - modern neon/amber tone for better visibility & premium feel */
+        .custom-yellow {
+            color: #F5B041;
+        }
+        .bg-custom-yellow {
+            background: linear-gradient(95deg, #F5B041 0%, #F9A825 100%);
+        }
+        .border-custom-yellow {
+            border-color: #F5B041;
+        }
+        .hover\:shadow-custom-yellow-20:hover {
+            box-shadow: 0 20px 25px -12px rgba(245, 176, 65, 0.25), 0 4px 8px -2px rgba(0,0,0,0.3);
+        }
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #F5B041;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* Glassmorphism modern effect for cards and header */
+        .glass-card {
+            background: rgba(18, 25, 45, 0.7);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(245, 176, 65, 0.2);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 176, 65, 0.6);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 30% 10%, rgba(245,176,65,0.08) 0%, rgba(15,22,34,0) 70%);
+        }
+        .button-glow:hover {
+            box-shadow: 0 0 12px rgba(245, 176, 65, 0.6);
+            transform: scale(1.02);
+        }
+        /* image rounded modern border effect */
+        .profile-img-border {
+            box-shadow: 0 0 0 4px rgba(245, 176, 65, 0.4), 0 20px 30px -10px black;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 55%;
+            height: 3px;
+            background: linear-gradient(90deg, #F5B041, #F9A825, transparent);
+            border-radius: 3px;
+        }
+        @media (max-width: 768px) {
+            .section-title:after {
+                width: 40%;
+            }
+        }
+        /* Skill card icon enhancements */
+        .skill-icon {
+            background: rgba(245, 176, 65, 0.12);
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        footer a, footer p {
+            transition: all 0.2s;
+        }
+        /* subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F5B041;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+    <header class="fixed top-0 left-0 w-full z-50 bg-gray-900/80 backdrop-blur-md border-b border-gray-700/60 shadow-lg transition-all duration-300" style="background: rgba(17, 24, 39, 0.85);">
+        <nav class="container mx-auto flex justify-between items-center px-4 py-3 md:py-4">
+            <div class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent">Personal<span class="text-white/70"> Portofolio</span></div>
+            <button id="menu-toggle" class="md:hidden text-white focus:outline-none text-3xl p-1 rounded-md hover:bg-white/10 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div id="nav-links"
+                class="hidden md:flex md:space-x-6 lg:space-x-8 flex-col md:flex-row absolute md:relative top-14 md:top-0 left-0 w-full md:w-auto bg-gray-900/95 md:bg-transparent backdrop-blur-md md:backdrop-blur-0 rounded-b-2xl md:rounded-none transition-all duration-300 z-40 shadow-xl md:shadow-none border border-gray-700 md:border-0">
+                <a class="text-white/90 hover:text-amber-400 transition nav-link px-5 py-3 md:py-2 block md:inline font-medium text-base" href="#home">Profile</a>
+                <a class="text-white/90 hover:text-amber-400 transition nav-link px-5 py-3 md:py-2 block md:inline font-medium text-base" href="#about">About</a>
+                <a class="text-white/90 hover:text-amber-400 transition nav-link px-5 py-3 md:py-2 block md:inline font-medium text-base" href="#skills">Skills</a>
+                <a class="text-white/90 hover:text-amber-400 transition nav-link px-5 py-3 md:py-2 block md:inline font-medium text-base" href="#projects">Projects</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto pt-28 pb-16 px-4 md:px-6">
+        <!-- Hero Section / Profile -->
+        <section class="text-center relative hero-gradient rounded-3xl py-10 md:py-16 px-4 backdrop-blur-sm" id="home">
+            <p class="text-amber-300/90 text-lg md:text-xl font-medium tracking-wide">Hello, I am</p>
+            <h1 class="text-5xl md:text-7xl font-black mt-2 bg-gradient-to-r from-white via-amber-200 to-amber-500 bg-clip-text text-transparent">Azriel Putra Pradiva</h1>
+            <p class="text-gray-300 text-base md:text-lg mt-3 max-w-2xl mx-auto">Informatics Student | Software Engineer | Data Enthusiast</p>
+            <div class="mt-8 relative inline-block">
+                <img alt="Profile picture of Azriel Putra Pradiva"
+                    class="mx-auto rounded-full w-36 h-36 md:w-44 md:h-44 object-cover border-4 border-amber-400 profile-img-border transition-all duration-300 hover:scale-105"
+                    src="assets/Red Watercolor Background Document.png"
+                    width="180" height="180" onerror="this.src='https://placehold.co/400x400/1e293b/F5B041?text=Azriel'" />
+            </div>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="https://instagram.com/zill.ptra" target="_blank"
+                    class="bg-gradient-to-r from-amber-500 to-amber-600 text-gray-900 font-semibold py-2.5 px-5 rounded-full hover:from-amber-400 hover:to-amber-500 transition-all duration-300 inline-flex items-center gap-2 shadow-lg button-glow">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://t.me/dj02dj" target="_blank"
+                    class="bg-gradient-to-r from-amber-500 to-amber-600 text-gray-900 font-semibold py-2.5 px-5 rounded-full hover:from-amber-400 hover:to-amber-500 transition-all duration-300 inline-flex items-center gap-2 shadow-lg button-glow">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="https://wa.me/6282125190582" target="_blank"
+                    class="bg-gradient-to-r from-amber-500 to-amber-600 text-gray-900 font-semibold py-2.5 px-5 rounded-full hover:from-amber-400 hover:to-amber-500 transition-all duration-300 inline-flex items-center gap-2 shadow-lg button-glow">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://github.com/dosqi-bot" target="_blank"
+                    class="bg-gradient-to-r from-amber-500 to-amber-600 text-gray-900 font-semibold py-2.5 px-5 rounded-full hover:from-amber-400 hover:to-amber-500 transition-all duration-300 inline-flex items-center gap-2 shadow-lg button-glow">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/azriel-putra-pradiva-4b87b6324" target="_blank"
+                    class="bg-gradient-to-r from-amber-500 to-amber-600 text-gray-900 font-semibold py-2.5 px-5 rounded-full hover:from-amber-400 hover:to-amber-500 transition-all duration-300 inline-flex items-center gap-2 shadow-lg button-glow">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me - more refined and engaging -->
+        <section class="mt-16 md:mt-20" id="about">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-9 w-1.5 bg-amber-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold section-title custom-yellow">About Me</h2>
+            </div>
+            <div class="bg-gray-800/60 glass-card rounded-2xl p-6 md:p-8 border border-amber-500/30 shadow-xl transition-all duration-300">
+                <p class="text-gray-200 text-base md:text-lg leading-relaxed text-justify">Developer with hands-on experience building data-driven systems and decision support applications using the <span class="text-amber-400 font-semibold">AHP–TOPSIS methodology</span>. Experienced in designing and developing RESTful APIs, implementing queue-based background processing, task scheduling, and integrating external APIs such as CoinMarketCap. Proficient in writing automated unit tests using PHPUnit to ensure business logic accuracy and system reliability. Focused on building scalable, maintainable, and performance-oriented backend architectures.</p>
+                <div class="flex flex-wrap gap-3 mt-6 pt-2">
+                    <span class="bg-amber-500/10 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30">🔧 PHP / Laravel</span>
+                    <span class="bg-amber-500/10 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30">🐍 Python</span>
+                    <span class="bg-amber-500/10 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30">📊 Data Analyst</span>
+                    <span class="bg-amber-500/10 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30">⚙️ REST API</span>
+                    <span class="bg-amber-500/10 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30">⚛️ Next.js</span>
+                    <span class="bg-amber-500/10 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30">🎨 UI/UX Design</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills section with icons and modern layout -->
+        <section class="mt-16" id="skills">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-9 w-1.5 bg-amber-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold custom-yellow">Core Competencies</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <div class="bg-gray-800/70 glass-card rounded-2xl p-6 border border-amber-500/20 hover:border-amber-500/50 transition-all duration-300 flex flex-col md:flex-row gap-4 items-start">
+                    <div class="skill-icon flex-shrink-0"><i class="fas fa-mobile-alt text-amber-400 text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-xl font-bold custom-yellow mb-2">App Design</h3>
+                        <p class="text-gray-300 leading-relaxed">Designing and developing user-centric mobile applications by applying principles of human-computer interaction (HCI) and usability engineering to enhance functionality and user experience.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800/70 glass-card rounded-2xl p-6 border border-amber-500/20 hover:border-amber-500/50 transition-all duration-300 flex flex-col md:flex-row gap-4 items-start">
+                    <div class="skill-icon"><i class="fas fa-code text-amber-400 text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-xl font-bold custom-yellow mb-2">Web Design</h3>
+                        <p class="text-gray-300 leading-relaxed">Implementing responsive and modern web interfaces by leveraging front-end technologies and adherence to web accessibility standards to ensure optimal performance and usability.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800/70 glass-card rounded-2xl p-6 border border-amber-500/20 hover:border-amber-500/50 transition-all duration-300 flex flex-col md:flex-row gap-4 items-start">
+                    <div class="skill-icon"><i class="fab fa-python text-amber-400 text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-xl font-bold custom-yellow mb-2">Python</h3>
+                        <p class="text-gray-300 leading-relaxed">Developing efficient and scalable solutions using Python, incorporating algorithmic optimization, data structures, and best practices in software engineering.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800/70 glass-card rounded-2xl p-6 border border-amber-500/20 hover:border-amber-500/50 transition-all duration-300 flex flex-col md:flex-row gap-4 items-start">
+                    <div class="skill-icon"><i class="fas fa-users text-amber-400 text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-xl font-bold custom-yellow mb-2">Teamwork & Problem Solving</h3>
+                        <p class="text-gray-300 leading-relaxed">Applying computational thinking and analytical problem-solving methodologies to collaborate effectively in interdisciplinary teams and address complex technological challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- External Project section (modern card grid) -->
+        <section class="mt-20" id="projects">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-9 w-1.5 bg-amber-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold custom-yellow">External Projects</h2>
+                <span class="bg-amber-500/20 text-amber-300 text-xs px-2 py-1 rounded-full ml-2">Industry / Personal</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-4">
+                <!-- Card 1: Visual Programming -->
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Visual Programming project" class="w-full h-52 object-cover transition-transform duration-500 hover:scale-105" src="assets/29988.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Visual+Programming'" />
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold custom-yellow mb-2">School Management System </h3>
+                        <p class="text-gray-300 text-sm flex-grow">Developed a web-based school management system featuring Attendance Tracking, Learning Groups, Quiz Management, Role & User Management, Institution Management, and Transaction Management.
+                        </p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl transition-all duration-300 w-full border border-amber-500/30 hover:border-amber-500" onclick="window.location.href='sms.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Software Engineering" class="w-full h-52 object-cover transition-transform duration-500 hover:scale-105" src="assets/44658.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Software+Engineering'" />
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold custom-yellow mb-2">Multi-Module Corporate Dashboard</h3>
+                        <p class="text-gray-300 text-sm flex-grow">A full-featured web application with 20+ CRUD operations including User & Role Management, Inventory Matrix, Article & News Blog, Video Training Library, Dynamic Carousel, and Chatbot UI.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl transition-all duration-300 w-full" onclick="window.location.href='multimodul.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Data Mining" class="w-full h-52 object-cover transition-transform duration-500 hover:scale-105" src="assets/2211.i039.014.S.m004.c13.financial crisis inflation isometric.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Data+Mining'" />
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold custom-yellow mb-2">TradeMacro Intelligence Terminal</h3>
+                        <p class="text-gray-300 text-sm flex-grow">Built an end-to-end trading ecosystem that consumes high-frequency macroeconomic data via FRED API and a mathematical core engine that computes real-time P&L and Win Rate by processing complex variables.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl transition-all duration-300 w-full" onclick="window.location.href='macro.html';">View Details →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internal Project (Campus) section -->
+        <section class="mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-9 w-1.5 bg-amber-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold custom-yellow">Campus Projects</h2>
+                <span class="bg-amber-500/20 text-amber-300 text-xs px-2 py-1 rounded-full">Academic Excellence</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- same style cards for internal projects -->
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Visual Programming Internal" class="w-full h-48 object-cover" src="visual.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Visual+Lab'" />
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold custom-yellow">Visual Programming</h3>
+                        <p class="text-gray-300 text-sm mt-1">Calculation of emissions generated by LPG gas combustion using stoichiometric combustion equations and computational modeling.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='visual.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Software Engineering" class="w-full h-48 object-cover" src="software.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=SE+Project'" />
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold custom-yellow">Software Engineering</h3>
+                        <p class="text-gray-300 text-sm">Developing a carbon footprint calculator to analyze vehicle & electrical appliance emissions impacting GWP.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='software.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Data Mining Internal" class="w-full h-48 object-cover" src="datamining.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Clustering'" />
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold custom-yellow">Data Mining</h3>
+                        <p class="text-gray-300 text-sm">K-Means clustering algorithm for categorizing smartphones based on specs and market segmentation.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='datamining.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Web Programming" class="w-full h-48 object-cover" src="website.png" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Ecommerce'" />
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold custom-yellow">Web Programming</h3>
+                        <p class="text-gray-300 text-sm">Multi-user e-commerce web application leveraging CodeIgniter framework for scalable performance.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='web.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Mobile Programming" class="w-full h-48 object-cover" src="Mobile-App-Programming.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Mobile+Grades'" />
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold custom-yellow">Mobile Programming</h3>
+                        <p class="text-gray-300 text-sm">Mobile application enabling lecturers to input and manage student grades efficiently.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='mobile.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Business Intelligence" class="w-full h-48 object-cover" src="bi.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Power+BI+Disease'" />
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold custom-yellow">Business Intelligence</h3>
+                        <p class="text-gray-300 text-sm">Analysis of disease distribution across Indonesia provinces using Power BI and SQL Server data warehousing.</p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='business.html';">View Details →</button>
+                    </div>
+                </div>
+                <div class="bg-gray-800/60 glass-card rounded-2xl overflow-hidden border border-gray-700/50 hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full">
+                    <img alt="Thesiss" class="w-full h-48 object-cover" src="assets/19197540.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/F5B041?text=Power+BI+Disease'" />
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold custom-yellow">Thesis</h3>
+                        <p class="text-gray-300 text-sm">Sequential Integration of AHP and TOPSIS for Fundamental Analysis of Digital Financial Assets: 
+                            A Case Study of Top 20 Cryptocurrencies.
+                        </p>
+                        <button class="mt-5 bg-amber-500/20 hover:bg-amber-500 text-amber-400 hover:text-gray-900 font-semibold py-2 px-4 rounded-xl w-full" onclick="window.location.href='thesis.html';">View Details →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications with modern look -->
+        <section class="mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-9 w-1.5 bg-amber-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-4xl font-bold custom-yellow">Featured Publications</h2>
+            </div>
+            <div class="space-y-5">
+                <div class="bg-gray-800/50 glass-card rounded-xl p-6 border-l-4 border-amber-500 transition-all hover:bg-gray-800/80">
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <i class="fas fa-book-open text-amber-400 text-xl"></i>
+                        <h3 class="font-bold text-amber-400 text-base">DOI: <a href="https://doi.org/10.62411/tc.v23i3.11054" target="_blank" class="underline hover:text-amber-300 transition break-all">10.62411/tc.v23i3.11054</a></h3>
+                    </div>
+                    <p class="text-gray-200 mt-2">Techno - Analisis Emisi Karbon Pada Kendaraan Dan Peralatan Listrik Rumah Tangga Untuk Mengantisipasi GWP (Global Warming Potential)</p>
+                </div>
+                <div class="bg-gray-800/50 glass-card rounded-xl p-6 border-l-4 border-amber-500 transition-all hover:bg-gray-800/80">
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <i class="fas fa-book-open text-amber-400 text-xl"></i>
+                        <h3 class="font-bold text-amber-400 text-base">DOI: <a href="https://www.cscjournals.org/library/manuscriptinfo.php?mc=IJIP-1239" target="_blank" class="underline hover:text-amber-300 transition break-all">10.5121/ijip.2025.1239</a></h3>
+                    </div>
+                    <p class="text-gray-200 mt-2">Computer Science Journals - The Role of Dimensionality Reduction and Feature Extraction in Improving Malaria Detection Models</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with refined details -->
+    <footer class="bg-gray-900/90 border-t border-gray-800 mt-20 py-10">
+        <div class="container mx-auto text-center px-6">
+            <p class="text-gray-400 text-sm md:text-base">© 2025 Azriel Putra Pradiva — Informatics Portfolio.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+        const menuBtn = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        if (menuBtn && navLinks) {
+            menuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('hidden');
+                navLinks.classList.toggle('flex');
+                navLinks.classList.toggle('flex-col');
+                navLinks.classList.toggle('py-4');
+            });
+        }
+        // close mobile menu on link click
+        const links = document.querySelectorAll('.nav-link');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    navLinks.classList.add('hidden');
+                    navLinks.classList.remove('flex');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
